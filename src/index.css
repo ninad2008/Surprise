@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Great+Vibes&family=Dancing+Script:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ============================================
+   TAILWIND v4 THEME EXTENSIONS
+   Define custom colors & fonts that auto-generate utility classes
+   like text-romantic-blush, bg-romantic-rose, font-dancing, etc.
+============================================ */
+@theme {
+  --color-romantic-blush: #f4d4e0;
+  --color-romantic-rose: #e8a0bf;
+  --color-romantic-gold: #d4af37;
+  --color-romantic-lavender: #c9b8e8;
+  --color-romantic-cream: #fef6f0;
+  --color-romantic-deep: #0a0a0f;
+
+  --font-dancing: 'Dancing Script', cursive;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-cursive: 'Great Vibes', 'Dancing Script', cursive;
+  --font-caveat: 'Caveat', 'Dancing Script', cursive;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================
+   GLOBAL ROMANTIC ANIMATIONS
+============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.9) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.animate-scaleUp {
+  animation: scaleUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px rgba(253, 224, 71, 0.8); }
+}
+.animate-star-twinkle {
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Typewriter cursor blink animation */
+@keyframes typing-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ============================================
+   UTILITIES
+============================================ */
+/* Romantic gradient text helper */
+.gradient-text {
+  background: linear-gradient(135deg, #f4d4e0 0%, #e8a0bf 35%, #d4af37 70%, #c9b8e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Manual fallback font classes (in case @theme tokens don't render in older builds) */
+.font-cursive {
+  font-family: 'Great Vibes', 'Dancing Script', cursive;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.font-dancing {
+  font-family: 'Dancing Script', cursive;
+}
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.font-caveat {
+  font-family: 'Caveat', 'Dancing Script', cursive;
+  font-weight: 500;
+}
+.font-inter {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Aged parchment letter paper styling */
+.letter-paper {
+  background:
+    linear-gradient(135deg, rgba(254, 246, 240, 0.04) 0%, rgba(244, 212, 224, 0.06) 100%),
+    radial-gradient(ellipse at top, rgba(232, 160, 191, 0.05) 0%, transparent 70%),
+    #14101a;
+  border: 1px solid rgba(232, 160, 191, 0.15);
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(232, 160, 191, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(232, 160, 191, 0.06) 31px,
+      rgba(232, 160, 191, 0.06) 32px
+    );
+  opacity: 0.5;
+}
+.letter-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.4);
+}
+
+/* Glowing text shadow utility */
+.text-glow {
+  text-shadow:
+    0 0 10px rgba(244, 114, 182, 0.6),
+    0 0 25px rgba(236, 72, 153, 0.4),
+    0 0 40px rgba(219, 39, 119, 0.3);
+}
+
+/* Extra deep shadow for premium feel */
+.shadow-3xl {
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(236, 72, 153, 0.15);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom selection colors */
+::selection {
+  background-color: rgba(244, 63, 94, 0.2);
+  color: #881337;
+}
+
+/* Hide horizontal scrollbar on body */
+body {
+  overflow-x: hidden;
+}
